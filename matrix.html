@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071426" />
+  <meta name="description" content="Matrix Math Club is a student-led online tutoring service in the Tri-Valley and Bay Area, offering competition math, school math, and SAT preparation." />
+  <title>Matrix Math Club | Learn. Compete. Grow.</title>
+  <style>
+    :root {
+      --navy: #071426;
+      --navy-2: #0b1d35;
+      --blue: #1769e0;
+      --blue-2: #3d8bff;
+      --blue-pale: #eaf3ff;
+      --ink: #101827;
+      --muted: #627087;
+      --line: #e4eaf2;
+      --white: #ffffff;
+      --surface: #f6f9fd;
+      --shadow: 0 18px 55px rgba(11, 29, 53, .11);
+      --radius: 22px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+
+    /* Header and navigation */
+    .site-header {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      background: rgba(255,255,255,.91);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(221,230,241,.8);
+    }
+    .nav-wrap { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark {
+      width: 43px; height: 43px; display: grid; place-items: center;
+      color: white; font-weight: 900; font-size: 24px; letter-spacing: -3px;
+      border-radius: 13px; background: linear-gradient(145deg, #2d83ff, #0752c6);
+      box-shadow: 0 8px 18px rgba(23,105,224,.27);
+      position: relative; overflow: hidden;
+    }
+    .brand-mark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.22), transparent 65%); transform: translateX(-100%); animation: logo-shine 5s ease-in-out infinite; }
+    @keyframes logo-shine { 0%,70%,100% { transform: translateX(-100%); } 85% { transform: translateX(100%); } }
+    .brand-name { display: block; font-weight: 850; font-size: 15px; line-height: 1.15; letter-spacing: -.35px; color: var(--navy); }
+    .brand-sub { display: block; margin-top: 4px; color: #6f7f94; font-size: 10px; letter-spacing: 1.45px; text-transform: uppercase; font-weight: 750; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { border: 0; background: transparent; color: #506078; padding: 10px 13px; border-radius: 10px; font-weight: 700; font-size: 13px; transition: color .2s, background .2s; }
+    .nav-link:hover, .nav-link[aria-current="page"] { color: var(--blue); background: #edf5ff; }
+    .nav-cta { margin-left: 8px; padding: 11px 18px; border-radius: 999px; color: white; background: var(--blue); font-weight: 800; font-size: 13px; box-shadow: 0 8px 18px rgba(23,105,224,.2); transition: transform .2s, background .2s; }
+    .nav-cta:hover { background: #0757c9; transform: translateY(-2px); }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 13px; background: white; color: var(--navy); font-size: 22px; }
+
+    /* Page transitions */
+    main { min-height: 70vh; }
+    .page { display: none; animation: page-in .45s ease both; }
+    .page.active { display: block; }
+    @keyframes page-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    .page-top { padding: 76px 0 54px; background: var(--surface); border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .page-top::before, .page-top::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .page-top::before { width: 390px; height: 390px; right: -120px; top: -240px; border: 1px solid rgba(23,105,224,.13); box-shadow: 0 0 0 34px rgba(23,105,224,.035), 0 0 0 70px rgba(23,105,224,.025); }
+    .page-top::after { width: 190px; height: 190px; right: 8%; bottom: -145px; background: rgba(23,105,224,.05); }
+    .eyebrow { color: var(--blue); font-size: 11px; text-transform: uppercase; font-weight: 850; letter-spacing: 2px; margin: 0 0 14px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(38px, 5.2vw, 63px); line-height: 1.06; letter-spacing: -2.7px; margin-bottom: 20px; color: var(--navy); }
+    h2 { font-size: clamp(27px, 3.4vw, 39px); line-height: 1.15; letter-spacing: -1.25px; color: var(--navy); margin-bottom: 16px; }
+    h3 { color: var(--navy); font-size: 19px; line-height: 1.25; margin-bottom: 10px; letter-spacing: -.35px; }
+    .lead { color: #52627a; font-size: 17px; max-width: 700px; }
+    .section { padding: 84px 0; }
+    .section.compact { padding: 62px 0; }
+    .section-head { max-width: 710px; margin-bottom: 36px; }
+    .section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+    .section-head.center .lead { margin-left: auto; margin-right: auto; }
+    .muted { color: var(--muted); }
+    .blue-text { color: var(--blue); }
+    .divider { height: 1px; background: var(--line); }
+
+    /* Home hero */
+    .hero { background: var(--navy); color: white; position: relative; overflow: hidden; padding: 98px 0 92px; }
+    .hero::before { content: ""; position: absolute; width: 620px; height: 620px; border-radius: 50%; right: -175px; top: -270px; border: 1px solid rgba(90,157,255,.22); box-shadow: 0 0 0 50px rgba(61,139,255,.045), 0 0 0 110px rgba(61,139,255,.035), 0 0 0 175px rgba(61,139,255,.025); }
+    .hero::after { content: ""; position: absolute; width: 430px; height: 430px; border-radius: 50%; left: -250px; bottom: -330px; background: radial-gradient(circle, rgba(23,105,224,.32), transparent 68%); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 55px; align-items: center; position: relative; z-index: 1; }
+    .hero .eyebrow { color: #72adff; }
+    .hero h1 { color: white; max-width: 700px; }
+    .hero h1 span { color: #6eacff; }
+    .hero-copy { color: #c5d2e5; font-size: 16px; max-width: 610px; margin-bottom: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 21px; font-size: 14px; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,.15); }
+    .btn-primary { color: white; background: var(--blue); }
+    .btn-primary:hover { background: #3486ff; }
+    .btn-white { color: var(--navy); background: white; }
+    .btn-outline { color: white; border: 1px solid rgba(255,255,255,.27); background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+    .hero-visual { min-height: 360px; display: grid; place-items: center; position: relative; }
+    .math-orbit { width: min(100%, 390px); aspect-ratio: 1; border: 1px solid rgba(113,174,255,.28); border-radius: 50%; position: relative; display: grid; place-items: center; animation: float 7s ease-in-out infinite; }
+    .math-orbit::before, .math-orbit::after { content: ""; position: absolute; inset: 28px; border: 1px dashed rgba(113,174,255,.25); border-radius: 50%; }
+    .math-orbit::after { inset: 70px; border-style: solid; border-color: rgba(113,174,255,.18); }
+    .matrix-symbol { width: 155px; height: 155px; display: grid; place-items: center; background: linear-gradient(145deg, #2b82ff, #0849b2); border: 1px solid rgba(255,255,255,.28); border-radius: 34px; box-shadow: 0 25px 70px rgba(0,0,0,.32), 0 0 65px rgba(23,105,224,.25); font-size: 92px; line-height: 1; font-weight: 900; letter-spacing: -14px; padding-right: 14px; color: white; transform: rotate(-8deg); }
+    .float-chip { position: absolute; padding: 10px 14px; border-radius: 13px; color: #e4efff; background: rgba(14,39,72,.9); border: 1px solid rgba(119,177,255,.24); box-shadow: 0 12px 30px rgba(0,0,0,.2); font-size: 12px; font-weight: 750; }
+    .chip-one { top: 48px; left: 0; transform: rotate(-5deg); }
+    .chip-two { right: -2px; top: 115px; transform: rotate(5deg); }
+    .chip-three { bottom: 44px; left: 24px; transform: rotate(4deg); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(1deg); } }
+    .trust-strip { background: #0d203a; border-top: 1px solid rgba(255,255,255,.08); padding: 17px 0; color: #d3e1f4; font-size: 12px; font-weight: 700; letter-spacing: .5px; }
+    .trust-inner { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px 42px; }
+    .trust-inner span { display: inline-flex; align-items: center; gap: 9px; }
+    .trust-inner i { color: #72adff; font-style: normal; font-size: 17px; }
+
+    /* Cards and grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .feature-card, .course-card, .quote-card, .info-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 27px; box-shadow: 0 7px 25px rgba(15,36,66,.035); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .feature-card:hover, .course-card:hover, .quote-card:hover, .info-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #c9dcf8; }
+    .icon-box { width: 46px; height: 46px; display: grid; place-items: center; color: var(--blue); background: var(--blue-pale); border-radius: 14px; font-size: 21px; margin-bottom: 19px; }
+    .feature-card p, .course-card p, .info-card p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+    .featured-course { background: linear-gradient(125deg, #0b1d35, #123a6b); color: white; border-radius: 28px; padding: 42px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; position: relative; overflow: hidden; }
+    .featured-course::after { content: "∑"; position: absolute; right: 15%; top: -65px; font-size: 270px; font-weight: 800; color: rgba(255,255,255,.035); line-height: 1; }
+    .featured-course > * { position: relative; z-index: 1; }
+    .featured-course h2 { color: white; max-width: 650px; }
+    .featured-course p { color: #c1d2e9; max-width: 660px; margin-bottom: 0; }
+    .featured-label { color: #84b8ff; text-transform: uppercase; letter-spacing: 1.7px; font-size: 10px; font-weight: 850; margin-bottom: 12px; display: inline-block; }
+    .feature-bullets { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .feature-bullet { border-top: 2px solid #dbeaff; padding-top: 16px; }
+    .feature-bullet strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 5px; }
+    .feature-bullet span { display: block; color: var(--muted); font-size: 12px; }
+    .quote-card { display: flex; flex-direction: column; min-height: 210px; }
+    .quote-mark { font-size: 34px; line-height: 1; color: #a8ccff; font-weight: 900; margin-bottom: 12px; }
+    .quote-card blockquote { margin: 0 0 20px; color: #40516a; font-size: 14px; line-height: 1.8; flex: 1; }
+    .quote-author { color: var(--navy); font-size: 12px; font-weight: 850; }
+    .quote-role { color: #8794a6; font-size: 11px; margin-top: 2px; }
+    .cta-band { background: var(--blue); color: white; padding: 48px; border-radius: 27px; display: flex; align-items: center; justify-content: space-between; gap: 28px; position: relative; overflow: hidden; }
+    .cta-band::after { content: "M"; position: absolute; right: 20%; top: -100px; color: rgba(255,255,255,.075); font-size: 300px; line-height: 1; font-weight: 950; }
+    .cta-band > * { position: relative; z-index: 1; }
+    .cta-band h2 { color: white; margin-bottom: 8px; }
+    .cta-band p { color: #dbeaff; margin-bottom: 0; max-width: 650px; }
+
+    /* Courses and prices */
+    .course-card { padding: 30px; }
+    .course-card.featured { border-color: #b7d3fb; box-shadow: 0 12px 32px rgba(23,105,224,.09); }
+    .course-tag { color: var(--blue); background: var(--blue-pale); border-radius: 999px; display: inline-block; padding: 5px 10px; font-size: 10px; text-transform: uppercase; font-weight: 850; letter-spacing: 1px; margin-bottom: 15px; }
+    .price-list { margin-top: 23px; border-top: 1px solid var(--line); }
+    .price-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .price-row span:first-child { color: #64748a; }
+    .price-row strong { color: var(--navy); text-align: right; }
+    .policy-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .policy-card { padding: 25px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+    .policy-card p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+    .note { padding: 15px 18px; background: #edf5ff; border-left: 3px solid var(--blue); border-radius: 0 12px 12px 0; color: #375273; font-size: 13px; }
+
+    /* Curriculum */
+    .curriculum-callout { background: var(--navy); color: white; border-radius: 25px; padding: 34px; position: relative; overflow: hidden; }
+    .curriculum-callout::after { content: "AI"; position: absolute; right: 27px; top: -38px; font-size: 160px; font-weight: 900; color: rgba(255,255,255,.055); }
+    .curriculum-callout h2 { color: white; }
+    .curriculum-callout p { position: relative; z-index: 1; color: #c5d4e8; max-width: 820px; margin-bottom: 0; }
+    .curriculum-layout { display: grid; grid-template-columns: 1fr .9fr; gap: 35px; align-items: center; }
+    .sample-placeholder { min-height: 285px; border: 1px dashed #b9cce4; border-radius: 22px; background: linear-gradient(145deg,#f8fbff,#edf4fc); display: grid; place-items: center; text-align: center; padding: 30px; }
+    .sample-placeholder .pdf-icon { width: 58px; height: 68px; border: 2px solid #8db7ec; border-radius: 9px; display: grid; place-items: center; margin: 0 auto 16px; color: var(--blue); font-weight: 900; background: white; }
+    .sample-placeholder p { color: var(--muted); font-size: 13px; max-width: 330px; margin: 0 auto 15px; }
+    .pdf-frame { width: 100%; height: 560px; border: 1px solid var(--line); border-radius: 16px; }
+
+    /* Tutors / contact */
+    .director-card { display: grid; grid-template-columns: 170px 1fr; gap: 28px; align-items: center; padding: 30px; border: 1px solid var(--line); border-radius: 24px; background: white; box-shadow: 0 10px 35px rgba(15,36,66,.05); }
+    .director-avatar { width: 150px; height: 150px; border-radius: 24px; background: linear-gradient(145deg,#dcecff,#aacdff); display: grid; place-items: center; color: #125cc4; font-size: 52px; font-weight: 900; letter-spacing: -4px; }
+    .director-card p { color: var(--muted); margin-bottom: 0; }
+    .qualification-card { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .qualification-card p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+    .tutor-list-placeholder { border: 1px dashed #b9cce4; background: var(--surface); border-radius: 18px; padding: 28px; color: var(--muted); font-size: 13px; }
+    .tutor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .tutor-card { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; padding: 25px; background: white; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 7px 25px rgba(15,36,66,.035); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .tutor-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #c9dcf8; }
+    .tutor-avatar { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; color: white; background: linear-gradient(145deg, #3288ff, #0954bd); font-size: 25px; font-weight: 900; letter-spacing: -1px; box-shadow: 0 8px 18px rgba(23,105,224,.18); }
+    .tutor-card h3 { margin: 5px 0 8px; }
+    .tutor-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .tutor-focus { display: inline-block; color: var(--blue); background: var(--blue-pale); border-radius: 999px; padding: 5px 9px; font-size: 9px; line-height: 1.4; text-transform: uppercase; letter-spacing: .8px; font-weight: 850; }
+    .sample-alias { color: #8390a2; font-size: 9px; text-transform: uppercase; letter-spacing: 1.1px; font-weight: 850; }
+    .tutor-edit-note { margin-top: 20px; padding: 14px 17px; border-left: 3px solid var(--blue); border-radius: 0 12px 12px 0; background: #edf5ff; color: #48617f; font-size: 12px; }
+    .contact-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 24px; align-items: stretch; }
+    .contact-info { background: var(--navy); border-radius: 22px; padding: 29px; color: white; }
+    .contact-info h3 { color: white; }
+    .contact-info p, .contact-info a { color: #bfd0e7; font-size: 13px; }
+    .contact-info a:hover { color: white; text-decoration: underline; }
+    .form-placeholder { border: 1px dashed #b9cce4; background: var(--surface); border-radius: 22px; padding: 28px; display: grid; place-items: center; text-align: center; min-height: 240px; }
+    .form-placeholder p { max-width: 410px; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .embed-frame { width: 100%; min-height: 650px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .embed-small { min-height: 560px; }
+
+    /* Footer */
+    footer { background: #050f1e; color: white; padding: 48px 0 25px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 35px; padding-bottom: 35px; }
+    footer .brand-name { color: white; }
+    footer .brand-sub { color: #8295af; }
+    .footer-copy { color: #92a3bb; font-size: 13px; max-width: 360px; margin: 17px 0 0; }
+    .footer-heading { color: white; font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 850; margin-bottom: 14px; }
+    .footer-links { display: grid; gap: 9px; }
+    .footer-links a { color: #aab8cb; font-size: 13px; transition: color .2s; }
+    .footer-links a:hover { color: white; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; color: #7689a3; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11px; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal.delay-1 { transition-delay: .08s; }
+    .reveal.delay-2 { transition-delay: .16s; }
+    .reveal.delay-3 { transition-delay: .24s; }
+    .scroll-progress { position: fixed; z-index: 60; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg,#1769e0,#71b2ff); }
+    .back-top { position: fixed; z-index: 30; right: 22px; bottom: 22px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--blue); color: white; font-size: 18px; box-shadow: 0 8px 22px rgba(23,105,224,.28); opacity: 0; visibility: hidden; transform: translateY(10px); transition: .25s; }
+    .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 0; }
+      .nav-link { padding: 9px 8px; font-size: 12px; }
+      .nav-cta { padding: 10px 14px; }
+      .hero-grid { gap: 25px; }
+      .feature-bullets { grid-template-columns: repeat(2,1fr); }
+      .grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(var(--max), calc(100% - 32px)); }
+      .nav-wrap { height: 69px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; left: 16px; right: 16px; top: 77px; padding: 12px; background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; }
+      .nav-links.open { display: flex; }
+      .nav-link { text-align: left; padding: 12px; font-size: 14px; }
+      .nav-cta { margin: 8px 0 0; text-align: center; }
+      .hero { padding: 70px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 300px; }
+      .math-orbit { width: 290px; }
+      .matrix-symbol { width: 120px; height: 120px; font-size: 72px; border-radius: 27px; }
+      .chip-one { left: -9px; top: 34px; }
+      .chip-two { right: -7px; top: 92px; }
+      .chip-three { bottom: 21px; left: 0; }
+      .section { padding: 64px 0; }
+      .page-top { padding: 56px 0 42px; }
+      .grid-2, .grid-3, .policy-grid, .curriculum-layout, .contact-layout, .footer-grid, .tutor-grid { grid-template-columns: 1fr; }
+      .tutor-card { grid-template-columns: 58px 1fr; gap: 14px; padding: 20px; }
+      .tutor-avatar { width: 58px; height: 58px; border-radius: 16px; font-size: 21px; }
+      .featured-course { grid-template-columns: 1fr; padding: 30px; }
+      .cta-band { align-items: flex-start; flex-direction: column; padding: 32px; }
+      .director-card { grid-template-columns: 1fr; }
+      .director-avatar { width: 112px; height: 112px; font-size: 42px; }
+      .footer-grid { gap: 28px; }
+      .copyright { flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      h1 { letter-spacing: -1.8px; }
+      .feature-bullets { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .feature-bullet strong { font-size: 13px; }
+      .feature-bullet span { font-size: 11px; }
+      .trust-inner { gap: 10px 19px; }
+      .trust-inner span { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Matrix Math Club home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span><span class="brand-name">MATRIX MATH CLUB</span><span class="brand-sub">Learn · Compete · Grow</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a class="nav-link" href="#home" data-page-link="home">Home</a>
+        <a class="nav-link" href="#reviews" data-page-link="reviews">Reviews</a>
+        <a class="nav-link" href="#courses" data-page-link="courses">Courses</a>
+        <a class="nav-link" href="#curriculum" data-page-link="curriculum">Curriculum</a>
+        <a class="nav-link" href="#tutors" data-page-link="tutors">Tutors</a>
+        <a class="nav-cta" href="#registration" data-page-link="registration">Register <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: HOME -->
+    <section class="page active" id="home" data-page="home" aria-label="Home">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Serving the Bay Area since 2022</p>
+            <h1>Build confidence.<br /><span>Unlock your</span> math potential.</h1>
+            <p class="hero-copy">Welcome to the official Matrix Math Club website! Matrix Math Club is a student-led tutoring service in the Tri-Valley. Please, feel free to learn more about our tutors, courses, customer reviews, and our free curriculum samples. Register today!</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#registration" data-page-link="registration">Register today <span aria-hidden="true">→</span></a>
+              <a class="btn btn-outline" href="#courses" data-page-link="courses">Explore courses</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Matrix Math Club logo illustration">
+            <div class="math-orbit">
+              <div class="matrix-symbol" aria-hidden="true">M</div>
+              <span class="float-chip chip-one">x² + y²</span>
+              <span class="float-chip chip-two">Think deeper.</span>
+              <span class="float-chip chip-three">∑ Problem solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trust-strip">
+        <div class="container trust-inner">
+          <span><i>✦</i> Student-led tutoring</span>
+          <span><i>✦</i> Online, 1-on-1 learning</span>
+          <span><i>✦</i> Competition-focused curriculum</span>
+          <span><i>✦</i> Founded in 2022</span>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="featured-course reveal">
+            <div>
+              <span class="featured-label">Featured course</span>
+              <h2>Competition Math for Elementary and Middle Schoolers</h2>
+              <p>One of our most popular courses. Affordable competition coaching for a fraction of the cost, with our seasoned competition-veteran tutors.</p>
+            </div>
+            <a class="btn btn-white" href="#courses" data-page-link="courses">Explore the course <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact" style="background:var(--surface)">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">Why Matrix</p>
+            <h2>Personal attention. Powerful learning.</h2>
+            <p class="lead">Focused instruction and thoughtfully prepared materials help students build skills that last beyond a single class.</p>
+          </div>
+          <div class="grid-2">
+            <article class="feature-card reveal delay-1"><div class="icon-box">◎</div><h3>1-on-1 Tutoring</h3><p>Our seamless, personalized online tutoring ensures smooth teaching and removes location barriers.</p></article>
+            <article class="feature-card reveal delay-2"><div class="icon-box">$</div><h3>Affordable Pricing</h3><p>Our pricing allows us to undercut the competition while still providing top-quality care.</p></article>
+            <article class="feature-card reveal delay-1"><div class="icon-box">✦</div><h3>Experienced Tutors</h3><p>Every one of our tutors is set to the highest standard, and we have spent tens of hours teaching peers and students.</p></article>
+            <article class="feature-card reveal delay-2"><div class="icon-box">▤</div><h3>Powerful Curriculum</h3><p>We spend hundreds of hours developing curriculum for our students, and every student has their own individualized curriculum.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Student and parent voices</p>
+            <h2>Don't know what to expect?</h2>
+            <p class="lead">Read what other people have to say about Matrix, from students and parents.</p>
+          </div>
+          <div class="grid-3">
+            <article class="quote-card reveal"><div class="quote-mark">“</div><blockquote>I really enjoyed the middle school competition course. Paarth went in depth for important topics required for math competitions.</blockquote><div class="quote-author">Shriyan V</div><div class="quote-role">Student review</div></article>
+            <article class="quote-card reveal delay-1"><div class="quote-mark">“</div><blockquote>I enjoyed solving Math Kangaroo problems and was able to learn a lot from my tutor. I definitely want to come back next year.</blockquote><div class="quote-author">Nila A</div><div class="quote-role">Student review</div></article>
+            <article class="quote-card reveal delay-2"><div class="quote-mark">“</div><blockquote>The tutors are really friendly, and I learned a lot from them. I would give my tutoring 5 out of 5 stars.</blockquote><div class="quote-author">Ameya B</div><div class="quote-role">Student review</div></article>
+          </div>
+          <div style="text-align:center;margin-top:27px" class="reveal"><a class="btn btn-primary" href="#reviews" data-page-link="reviews">Read all reviews <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <section class="section compact" style="background:var(--surface)">
+        <div class="container">
+          <div class="cta-band reveal">
+            <div><p class="eyebrow" style="color:#d5e7ff">Start learning with Matrix</p><h2>Ready to register for our tutoring?</h2><p>Join the happy parents, students, and quality teachers in the Matrix Math Club family today. Try a free trial class to see if Matrix works for you.</p></div>
+            <a class="btn btn-white" href="#registration" data-page-link="registration">Get started <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 2: REVIEWS -->
+    <section class="page" id="reviews" data-page="reviews" aria-label="Reviews">
+      <div class="page-top"><div class="container"><p class="eyebrow">Kind words from our community</p><h1>Reviews that speak<br />for themselves.</h1><p class="lead">Hear directly from students and parents about their experience learning with Matrix Math Club.</p></div></div>
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal"><p class="eyebrow">From our students</p><h2>Student Reviews</h2></div>
+          <div class="grid-2">
+            <article class="quote-card reveal"><div class="quote-mark">“</div><blockquote>I really enjoyed the middle school competition course. Paarth went in depth for important topics required for math competitions.</blockquote><div class="quote-author">Shriyan V</div><div class="quote-role">Student</div></article>
+            <article class="quote-card reveal delay-1"><div class="quote-mark">“</div><blockquote>I enjoyed solving Math Kangaroo problems and was able to learn a lot from my tutor. I definitely want to come back next year.</blockquote><div class="quote-author">Nila A</div><div class="quote-role">Student</div></article>
+            <article class="quote-card reveal"><div class="quote-mark">“</div><blockquote>The tutors are really friendly, and I learned a lot from them. I would give my tutoring 5 out of 5 stars.</blockquote><div class="quote-author">Ameya B</div><div class="quote-role">Student</div></article>
+            <article class="quote-card reveal delay-1"><div class="quote-mark">“</div><blockquote>I think Matrix Math Club is excellent. I enjoy the strong curriculum and the friendly teachers. Thank you!</blockquote><div class="quote-author">Supraja J</div><div class="quote-role">Student</div></article>
+          </div>
+        </div>
+      </section>
+      <section class="section compact" style="background:var(--surface)">
+        <div class="container">
+          <div class="section-head reveal"><p class="eyebrow">From our families</p><h2>Parent Testimonials</h2></div>
+          <div class="grid-2">
+            <article class="quote-card reveal"><div class="quote-mark">“</div><blockquote>Thank you for your dedication and support. The tutors explain mathematical concepts in a simple, detailed, and easy-to-understand way, which helps my student build a strong understanding of the fundamentals. He finds the homework assignments appropriately challenging, encouraging him to think critically and apply what he has learned. The homework review sessions are especially valuable, as they help him identify and learn from his mistakes, reinforcing his understanding. Thank you.</blockquote><div class="quote-author">Richa B</div><div class="quote-role">Parent</div></article>
+            <article class="quote-card reveal delay-1"><div class="quote-mark">“</div><blockquote>The tutors always make a consistent effort to prepare the curriculum and homework for every class. They are also very patient teachers. I really appreciate the tutoring.</blockquote><div class="quote-author">Soundarya M</div><div class="quote-role">Parent</div></article>
+          </div>
+        </div>
+      </section>
+      <section class="section compact">
+        <div class="container"><div class="info-card reveal" style="display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start"><div class="icon-box" style="margin:0">✦</div><div><p class="eyebrow">Did you know?</p><h3>Rooted in the Bay Area, open to students everywhere.</h3><p>Most of our students are based in the Tri-Valley or the Bay Area. Our curriculum has therefore adapted to popular math competitions in the Bay Area. However, we still offer tutoring to anybody within California and the United States, thanks to our online format!</p></div></div></div>
+      </section>
+    </section>
+
+    <!-- PAGE 3: COURSES -->
+    <section class="page" id="courses" data-page="courses" aria-label="Courses">
+      <div class="page-top"><div class="container"><p class="eyebrow">Find the right learning path</p><h1>Courses built around<br />your goals.</h1><p class="lead">From competition preparation to school mathematics and SAT practice, our tutoring is designed to meet students where they are.</p></div></div>
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal"><p class="eyebrow">Featured courses</p><h2>Elementary and Middle School Math Competition</h2><p class="lead">We offer elementary school and middle school competition math tutoring, which covers Math Kangaroo, Math Olympiads, MathCounts, AMC 8/10, and other math competitions. Our pricing is dependent on the amount of sessions you wish to hold.</p></div>
+          <div class="grid-2">
+            <article class="course-card featured reveal"><span class="course-tag">Elementary school</span><h3>Competition Math — Elementary</h3><p>Build strong problem-solving habits and explore the creative thinking used in elementary math competitions.</p><div class="price-list"><div class="price-row"><span>6 sessions</span><strong>$60</strong></div><div class="price-row"><span>8 sessions</span><strong>$75</strong></div><div class="price-row"><span>10 sessions</span><strong>$90</strong></div></div></article>
+            <article class="course-card featured reveal delay-1"><span class="course-tag">Middle school</span><h3>Competition Math — Middle</h3><p>Prepare for a range of middle school contests with focused instruction, guided practice, and review.</p><div class="price-list"><div class="price-row"><span>6 sessions</span><strong>$75</strong></div><div class="price-row"><span>8 sessions</span><strong>$90</strong></div><div class="price-row"><span>10 sessions</span><strong>$105</strong></div></div></article>
+          </div>
+          <p class="note" style="margin-top:18px">Pricing is displayed as provided: Elementary / Middle — $60 / $75 for 6 sessions, $75 / $90 for 8 sessions, and $90 / $105 for 10 sessions.</p>
+          <div class="section-head reveal" style="margin-top:75px"><p class="eyebrow">Additional courses</p><h2>More ways to move forward.</h2></div>
+          <div class="grid-3">
+            <article class="course-card reveal"><span class="course-tag">Grades 1–8</span><h3>Elementary and Middle School Math</h3><p>This is our regular school math version of our tutoring service. This service will serve as homework help and also guided practice for grades 1-5 math, Courses 1-3, and Algebra 1/Geometry. Tutors may also help with Placement Test in 5th grade.</p><div class="price-list"><div class="price-row"><span>6 sessions</span><strong>$55 / $70</strong></div><div class="price-row"><span>8 sessions</span><strong>$70 / $85</strong></div><div class="price-row"><span>10 sessions</span><strong>$85 / $100</strong></div></div><p style="font-size:11px;margin-top:10px">Elementary / Middle</p></article>
+            <article class="course-card reveal delay-1"><span class="course-tag">Test preparation</span><h3>SAT Preparation</h3><p>This course prepares students specifically for the SAT math portion. The four main topics will be addressed and carefully covered in this course.</p><div class="price-list"><div class="price-row"><span>6 sessions</span><strong>$75</strong></div><div class="price-row"><span>8 sessions</span><strong>$90</strong></div><div class="price-row"><span>10 sessions</span><strong>$105</strong></div></div></article>
+            <article class="course-card reveal delay-2"><span class="course-tag">Personalized instruction</span><h3>Individual Learning Support</h3><p>Our 1-on-1 online format gives tutors room to adapt explanations, classwork, and homework to each student's needs.</p><div style="margin-top:24px"><a class="btn btn-primary" href="#registration" data-page-link="registration">Ask about tutoring →</a></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="section compact" style="background:var(--surface)">
+        <div class="container">
+          <div class="section-head center reveal"><p class="eyebrow">Hear from our community</p><h2>Don't know what to expect?</h2><p class="lead">Read the reviews on what others say about Matrix, from students and parents.</p><a class="btn btn-primary" href="#reviews" data-page-link="reviews">Read the reviews →</a></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal"><p class="eyebrow">Policy and terms</p><h2>How our programs work.</h2></div>
+          <div class="policy-grid">
+            <article class="policy-card reveal"><h3>General Program Information</h3><p>A session refers to one hour of tutoring, and generally tutoring is expected to occur once a week. Tutors will talk to you to agree on a time, and tutoring occurs online. A general class consists of a homework review, classwork, and additional homework for the student to complete, integrated through Google Classroom. Competition programs also contain a final test to check students' understanding of the course material.</p></article>
+            <article class="policy-card reveal delay-1"><h3>Payment and Cancellation Policy</h3><p>We accept payments through Zelle, PayPal, and Venmo. The payment must be completed after the trial class (in full) and before the first official class. If you would like to cancel, you must do that before taking your first non-trial class.</p></article>
+          </div>
+          <p class="note" style="margin-top:16px"><strong>Note:</strong> Session count includes trial class.</p>
+        </div>
+      </section>
+      <section class="section compact" style="background:var(--surface)"><div class="container"><div class="cta-band reveal"><div><p class="eyebrow" style="color:#d5e7ff">Your next step</p><h2>Ready to register for our tutoring?</h2><p>Try a trial class with no charge, and see if Matrix works for you today.</p></div><a class="btn btn-white" href="#registration" data-page-link="registration">Register now →</a></div></div></section>
+    </section>
+
+    <!-- PAGE 4: CURRICULUM -->
+    <section class="page" id="curriculum" data-page="curriculum" aria-label="Curriculum">
+      <div class="page-top"><div class="container"><p class="eyebrow">Designed by tutors, for students</p><h1>Thoughtful curriculum.<br />Real understanding.</h1><p class="lead">Explore how we build learning materials around students' needs, with examples, practice, and helpful strategies.</p></div></div>
+      <section class="section">
+        <div class="container">
+          <div class="curriculum-callout reveal"><p class="eyebrow" style="color:#7db5ff">Our approach</p><h2>We Don't Use AI.</h2><p>We all agree that AI (artificial intelligence) is a tool, only if it is used properly. Our curriculum is completely created by actual tutors and not robots. We strongly advise that students use AI in helpful ways, but we strictly prohibit using AI to solve homework or test problems. We believe that when students use AI instead of even asking their parents for help, they are using shortcuts instead of trying to learn.</p></div>
+        </div>
+      </section>
+      <section class="section compact" style="background:var(--surface)">
+        <div class="container curriculum-layout">
+          <div class="reveal"><p class="eyebrow">About our curriculum</p><h2>Made for the student in front of us.</h2><p class="lead">Our curriculum is simple, yet powerful. We spend countless hours working on specific curricula designed exactly for your child. This is why we offer general classes, so we can figure out what your child needs.</p><p class="muted">A typical curriculum consists of a document containing classwork/homework. In the classwork are numerous examples, practice problems, and helpful tips. There are often many problems for your child to practice with as well.</p></div>
+          <div class="info-card reveal delay-1"><div class="icon-box">▤</div><h3>What a typical lesson includes</h3><p>Clear explanations, worked examples, guided practice, independent problems, and homework that reinforces the ideas covered in class.</p><div class="divider" style="margin:20px 0"></div><p><strong style="color:var(--navy)">Individualized by design.</strong> Materials are selected and adapted to reflect each student's current level and learning goals.</p></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal"><p class="eyebrow">Free curriculum sample</p><h2>Example Curriculum: Combinatorics</h2><p class="lead">Combinatorics, more commonly known as counting (but advanced), is a common topic found in many math competitions, including AMC 8/10, MATHCOUNTS, and Math Olympiads. This paper provides a high-level introduction to combinatorics, and was used for one of our previous students. View the PDF below!</p></div>
+          <div id="curriculumPdfSlot" class="sample-placeholder reveal">
+            <div><div class="pdf-icon">PDF</div><h3>Combinatorics curriculum sample</h3><p>Add the public PDF link in the site settings near the bottom of this file to display the sample here.</p></div>
+          </div>
+          <div class="section-head reveal" style="margin:60px 0 22px"><p class="eyebrow">More learning materials</p><h2>Want to See More Samples?</h2><p class="lead">If you want to view samples related to your child's current standing in math, please contact us for more information. Thank you.</p><a class="btn btn-primary" href="#tutors" data-page-link="tutors">Contact Matrix →</a></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 5: TUTORS -->
+    <section class="page" id="tutors" data-page="tutors" aria-label="Tutors">
+      <div class="page-top"><div class="container"><p class="eyebrow">Meet the people behind Matrix</p><h1>Passionate tutors.<br />A shared purpose.</h1><p class="lead">We are a group of passionate, dependable high schoolers with one simple goal in our minds: to make competition math tutoring accessible to everyone.</p></div></div>
+      <section class="section">
+        <div class="container">
+          <div class="director-card reveal">
+            <div class="director-avatar" aria-hidden="true">PB</div>
+            <div><p class="eyebrow">Director</p><h2 style="font-size:29px;margin-bottom:10px">Paarth Bansal</h2><p>Since 2022, Paarth has provided high-quality tutoring to numerous students primarily through competition math. While he still tutors today, he also manages the Matrix Math Club, which focuses on providing the goals he wanted to achieve as an independent tutor. Our full tutor list is below.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="section compact" style="background:var(--surface)">
+        <div class="container">
+          <div class="section-head reveal"><p class="eyebrow">Our qualifications</p><h2>Experience that supports great teaching.</h2></div>
+          <div class="grid-2">
+            <article class="qualification-card reveal"><div class="icon-box">✦</div><h3>Elementary Math Competitions</h3><p>Our tutors consistently rank nationally in Math Kangaroo and Math Olympiads, and have also achieved perfect scores multiple times.</p></article>
+            <article class="qualification-card reveal delay-1"><div class="icon-box">∑</div><h3>Middle and High Math Competitions</h3><p>We have directly placed within top ranks in national middle and high school math competitions, including AMC 8/10 and MATHCOUNTS. Some of our tutors are also familiar with the SAT and have had success there as well.</p></article>
+            <article class="qualification-card reveal"><div class="icon-box">▤</div><h3>School Math</h3><p>Our tutors have strong grades in mathematics and participate in higher education, all taking academic talent programs and performing well in the top levels of school mathematics.</p></article>
+            <article class="qualification-card reveal delay-1"><div class="icon-box">◇</div><h3>...and beyond!</h3><p>Besides being top math students inside and outside of schools, our tutors are also natural leaders and are highly acquainted with team-based competition and leadership. Our experience in team-based collaboration as well as tutoring fellow peers makes our tutoring service valuable.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal"><p class="eyebrow">Meet the team</p><h2>Tutor List and Description</h2></div>
+          <!-- SAMPLE TUTOR PROFILES: These aliases and bios are fictional placeholders.
+               Replace each alias, initials, focus area, and biography with verified tutor information before publishing.
+               Duplicate an entire article.tutor-card block to add more tutors. -->
+          <div class="tutor-grid">
+            <article class="tutor-card reveal">
+              <div class="tutor-avatar" aria-hidden="true">AM</div>
+              <div>
+                <span class="sample-alias">Sample alias · replace me</span>
+                <h3>Alex Morgan</h3>
+                <span class="tutor-focus">Elementary Competition Math</span>
+                <p style="margin-top:12px">Alex enjoys making challenging math ideas approachable. Their lessons emphasize strong fundamentals, clear problem-solving strategies, and building confidence with unfamiliar questions. Replace this sample bio with the tutor’s actual experience, teaching style, and favorite topics.</p>
+              </div>
+            </article>
+            <article class="tutor-card reveal delay-1">
+              <div class="tutor-avatar" aria-hidden="true">JC</div>
+              <div>
+                <span class="sample-alias">Sample alias · replace me</span>
+                <h3>Jamie Chen</h3>
+                <span class="tutor-focus">Middle School Competitions</span>
+                <p style="margin-top:12px">Jamie likes exploring creative approaches to competition problems and helping students understand why a solution works. Lessons can focus on topics such as MathCounts and AMC 8 preparation. Replace this sample bio with the tutor’s verified competition background and teaching experience.</p>
+              </div>
+            </article>
+            <article class="tutor-card reveal">
+              <div class="tutor-avatar" aria-hidden="true">RP</div>
+              <div>
+                <span class="sample-alias">Sample alias · replace me</span>
+                <h3>Riley Patel</h3>
+                <span class="tutor-focus">School Math & Foundations</span>
+                <p style="margin-top:12px">Riley focuses on helping students strengthen their understanding of classroom topics through guided examples and thoughtful practice. Their approach is patient, structured, and centered on helping students become independent problem-solvers. Replace this sample bio with accurate details about the tutor.</p>
+              </div>
+            </article>
+            <article class="tutor-card reveal delay-1">
+              <div class="tutor-avatar" aria-hidden="true">JL</div>
+              <div>
+                <span class="sample-alias">Sample alias · replace me</span>
+                <h3>Jordan Lee</h3>
+                <span class="tutor-focus">Algebra, Geometry & SAT Math</span>
+                <p style="margin-top:12px">Jordan enjoys explaining mathematical ideas step by step and connecting formulas to the reasoning behind them. Sessions may include algebra, geometry, and SAT math practice. Replace this sample bio with the tutor’s actual qualifications, strengths, and preferred courses.</p>
+              </div>
+            </article>
+          </div>
+          <p class="tutor-edit-note reveal"><strong>Editing note:</strong> All four names are fictional aliases and every biography is placeholder copy. Replace them with real tutor names and verified details before making the site public.</p>
+          <div class="section-head reveal" style="margin-top:65px"><p class="eyebrow">Who are we?</p><h2>Students helping students succeed.</h2><p class="lead">Our vast experience in our areas of tutoring allow us to connect with your students on a deeper level, providing them with true tips and tricks that we used in our competition and school careers.</p><p class="muted">Do you share a lot of similarities with our tutors? Do you have mathematical experience in competitions, and wish to use that for a paid position? Contact us today and learn more about hiring at Matrix.</p></div>
+          <div class="contact-layout reveal">
+            <div class="contact-info"><p class="eyebrow" style="color:#7db5ff">Location & email information</p><h3>Matrix Math Club</h3><p>Tri Valley, CA, USA</p><p>Email: <a href="mailto:matrixmathclub1234@gmail.com">matrixmathclub1234@gmail.com</a></p><p>Founded in 2022.<br />Created by students in Tri-Valley.</p><a class="btn btn-white" style="margin-top:10px" href="mailto:matrixmathclub1234@gmail.com">Email us →</a></div>
+            <div class="form-placeholder" id="contactFormSlot"><div><div class="icon-box" style="margin:0 auto 15px">✉</div><h3>Contact us</h3><p>Have any questions about Matrix Math Club? Want to suggest new courses or learn more about our offerings? Want to become a tutor for Matrix Math Club? Enter your information below and we'll get back to you soon.</p><p><strong>Google Form embed placeholder</strong><br />Add your contact form embed link in the site settings to show it here.</p></div></div>
+          </div>
+          <p class="muted" style="font-size:11px;margin-top:12px">Please click Submit to confirm the request.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 6: REGISTRATION -->
+    <section class="page" id="registration" data-page="registration" aria-label="Registration">
+      <div class="page-top"><div class="container"><p class="eyebrow">Take the first step</p><h1>Start your Matrix<br />Math journey.</h1><p class="lead">Try a trial class with no charge, and see if Matrix works for you today.</p></div></div>
+      <section class="section">
+        <div class="container">
+          <div class="grid-2" style="align-items:start">
+            <div class="reveal"><p class="eyebrow">Registration</p><h2>Let's find the right fit.</h2><p class="lead">Complete the registration form below and the Matrix Math Club team will follow up with you.</p><div class="info-card" style="margin-top:26px"><div class="icon-box">✓</div><h3>What happens next?</h3><p>After you submit the form, a tutor will contact you to discuss your goals, course options, and a suitable time for a trial class.</p></div><div class="info-card" style="margin-top:15px"><div class="icon-box">⌁</div><h3>Questions first?</h3><p>Reach us at <a class="blue-text" href="mailto:matrixmathclub1234@gmail.com"><strong>matrixmathclub1234@gmail.com</strong></a>.</p></div></div>
+            <div id="registrationFormSlot" class="form-placeholder reveal delay-1" style="min-height:400px"><div><div class="icon-box" style="margin:0 auto 15px">✎</div><h3>Registration form</h3><p>The Google Form will appear here once its embed URL is added to the site settings near the bottom of this file.</p><p style="font-size:11px">[Embed Google Form here]</p></div></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="#home"><span class="brand-mark">M</span><span><span class="brand-name">MATRIX MATH CLUB</span><span class="brand-sub">Learn · Compete · Grow</span></span></a><p class="footer-copy">A student-led tutoring service in the Tri-Valley, serving students online since 2022.</p></div>
+        <div><div class="footer-heading">Explore</div><div class="footer-links"><a href="#home">Home</a><a href="#reviews">Reviews</a><a href="#courses">Courses & pricing</a><a href="#curriculum">Curriculum samples</a></div></div>
+        <div><div class="footer-heading">Connect</div><div class="footer-links"><a href="#tutors">Our tutors</a><a href="#registration">Registration</a><a href="mailto:matrixmathclub1234@gmail.com">matrixmathclub1234@gmail.com</a><span style="color:#6f829c;font-size:12px">Tri Valley, CA, USA</span></div></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Matrix Math Club. All rights reserved.</span><span>Founded in 2022 · Created by students in Tri-Valley.</span></div>
+    </div>
+  </footer>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    /*
+      MATRIX MATH CLUB — SITE SETTINGS
+      ---------------------------------
+      Paste each Google Form's published EMBED URL below. It usually looks like:
+      https://docs.google.com/forms/d/e/FORM_ID/viewform?embedded=true
+
+      For the curriculum PDF, paste a publicly viewable PDF URL.
+      Leave a setting as an empty string to keep its setup placeholder visible.
+    */
+    const SITE_SETTINGS = {
+      contactFormEmbedUrl: "https://forms.gle/CYSGwexS3Tc26m86A",
+      registrationFormEmbedUrl: "https://forms.gle/BqyaMWrpxcXg5Zpw8",
+      curriculumPdfUrl: "https://drive.google.com/file/d/1g9UlRkkEbgt9z2jcMiNhA6YXO3ouRqlv/preview"
+    };
+
+    const pages = [...document.querySelectorAll('.page')];
+    const pageLinks = [...document.querySelectorAll('[data-page-link]')];
+    const navLinks = [...document.querySelectorAll('.nav-link[data-page-link]')];
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinksWrap = document.getElementById('navLinks');
+    const backTop = document.getElementById('backTop');
+    const scrollProgress = document.getElementById('scrollProgress');
+
+    function currentPageName() {
+      const raw = location.hash.replace('#', '').trim();
+      return pages.some(page => page.dataset.page === raw) ? raw : 'home';
+    }
+
+    function showPage(name, updateHistory = false) {
+      const target = pages.find(page => page.dataset.page === name) || pages[0];
+      pages.forEach(page => {
+        const active = page === target;
+        page.classList.toggle('active', active);
+        page.setAttribute('aria-hidden', String(!active));
+      });
+      navLinks.forEach(link => {
+        if (link.dataset.pageLink === target.dataset.page) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (updateHistory && location.hash !== '#' + target.dataset.page) history.pushState(null, '', '#' + target.dataset.page);
+      navLinksWrap.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      updateRevealObserver();
+      updateScrollUi();
+    }
+
+    pageLinks.forEach(link => link.addEventListener('click', event => {
+      const pageName = link.dataset.pageLink;
+      if (!pageName) return;
+      event.preventDefault();
+      showPage(pageName, true);
+    }));
+    window.addEventListener('popstate', () => showPage(currentPageName(), false));
+    window.addEventListener('hashchange', () => showPage(currentPageName(), false));
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinksWrap.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+
+    let revealObserver;
+    function updateRevealObserver() {
+      if (revealObserver) revealObserver.disconnect();
+      const activePage = document.querySelector('.page.active');
+      const items = activePage ? activePage.querySelectorAll('.reveal:not(.in-view)') : [];
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach(item => item.classList.add('in-view'));
+        return;
+      }
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      items.forEach(item => revealObserver.observe(item));
+    }
+
+    function updateScrollUi() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      scrollProgress.style.width = Math.min(100, Math.max(0, progress)) + '%';
+      backTop.classList.toggle('visible', window.scrollY > 450);
+    }
+    window.addEventListener('scroll', updateScrollUi, { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    function mountEmbed(slotId, url, title, className = 'embed-frame') {
+      if (!url) return;
+      const slot = document.getElementById(slotId);
+      if (!slot) return;
+      const frame = document.createElement('iframe');
+      frame.src = url;
+      frame.title = title;
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.className = className;
+      frame.allow = 'fullscreen';
+      frame.setAttribute('allowfullscreen', '');
+      slot.replaceChildren(frame);
+      slot.style.display = 'block';
+    }
+
+    function mountPdf(url) {
+      if (!url) return;
+      const slot = document.getElementById('curriculumPdfSlot');
+      if (!slot) return;
+      const frame = document.createElement('iframe');
+      frame.src = url;
+      frame.title = 'Combinatorics curriculum sample PDF';
+      frame.loading = 'lazy';
+      frame.className = 'pdf-frame';
+      slot.replaceChildren(frame);
+      slot.className = 'reveal in-view';
+    }
+
+    mountEmbed('contactFormSlot', SITE_SETTINGS.contactFormEmbedUrl, 'Matrix Math Club contact form', 'embed-frame embed-small');
+    mountEmbed('registrationFormSlot', SITE_SETTINGS.registrationFormEmbedUrl, 'Matrix Math Club registration form', 'embed-frame');
+    mountPdf(SITE_SETTINGS.curriculumPdfUrl);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Initialize page from the address bar, including direct links such as index.html#courses.
+    showPage(currentPageName(), false);
+  </script>
+</body>
+</html>
